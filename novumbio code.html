@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Novumbio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ivory:    #F7F5F0;
+      --stone:    #E8E4DC;
+      --ink:      #1A1916;
+      --muted:    #7A7570;
+      --accent:   #3B6B5A;
+      --rule:     rgba(26,25,22,0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 28px 60px;
+      mix-blend-mode: multiply;
+    }
+    nav::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: rgba(247,245,240,0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: -1;
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: 1.35rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 40px; list-style: none; }
+    .nav-links a {
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 120px 60px 80px;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-eyebrow {
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.2s forwards;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(3rem, 5vw, 5.2rem);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.4s forwards;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero-sub {
+      margin-top: 32px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 340px;
+      line-height: 1.8;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.6s forwards;
+    }
+    .hero-cta {
+      margin-top: 52px;
+      display: flex; align-items: center; gap: 32px;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.8s forwards;
+    }
+    .btn-primary {
+      display: inline-block;
+      padding: 14px 36px;
+      background: var(--ink);
+      color: var(--ivory);
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.3s, color 0.3s;
+    }
+    .btn-primary:hover { background: var(--accent); }
+    .btn-ghost {
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 2px;
+      transition: color 0.3s, border-color 0.3s;
+    }
+    .btn-ghost:hover { color: var(--ink); border-color: var(--ink); }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-panel {
+      position: absolute; inset: 0;
+      background: var(--stone);
+      clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%);
+    }
+    .hero-panel::after {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 59px,
+          rgba(26,25,22,0.04) 60px
+        );
+    }
+    .hero-stat-block {
+      position: absolute;
+      bottom: 80px; left: 60px;
+      opacity: 0;
+      animation: fadeUp 0.9s 1s forwards;
+    }
+    .hero-stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4.5rem;
+      font-weight: 300;
+      line-height: 1;
+      color: var(--accent);
+    }
+    .hero-stat-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* ── SECTION WRAPPER ── */
+    section { padding: 120px 60px; }
+    .section-label {
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+    .section-rule {
+      width: 40px; height: 1px;
+      background: var(--accent);
+      margin-bottom: 48px;
+    }
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(2rem, 3.5vw, 3.4rem);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin-bottom: 24px;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      border-top: 1px solid var(--rule);
+    }
+    .about-text p {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-bottom: 18px;
+    }
+    .about-values {
+      display: flex; flex-direction: column; gap: 28px;
+    }
+    .value-item {
+      padding: 28px 32px;
+      border: 1px solid var(--rule);
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s;
+    }
+    .value-item::before {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--accent);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.4s ease;
+    }
+    .value-item:hover { border-color: var(--accent); }
+    .value-item:hover::before { transform: scaleY(1); }
+    .value-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      margin-bottom: 10px;
+    }
+    .value-title {
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .value-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ── SERVICES ── */
+    #services {
+      background: var(--ink);
+      color: var(--ivory);
+    }
+    #services .section-label { color: var(--accent); }
+    #services h2 { color: var(--ivory); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      margin-top: 64px;
+    }
+    .service-card {
+      padding: 60px 52px;
+      background: rgba(255,255,255,0.04);
+      position: relative;
+      overflow: hidden;
+      transition: background 0.4s;
+      cursor: default;
+    }
+    .service-card:hover { background: rgba(59,107,90,0.18); }
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 52px; right: 52px;
+      height: 1px;
+      background: rgba(255,255,255,0.08);
+    }
+    .service-icon {
+      width: 42px; height: 42px;
+      border: 1px solid rgba(59,107,90,0.5);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 32px;
+      color: var(--accent);
+      font-size: 1.1rem;
+    }
+    .service-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: 1.65rem;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .service-card p {
+      font-size: 0.87rem;
+      color: rgba(247,245,240,0.55);
+      line-height: 1.8;
+    }
+    .service-tag {
+      display: inline-block;
+      margin-top: 28px;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid rgba(59,107,90,0.4);
+      padding: 5px 14px;
+    }
+
+    /* ── PROCESS ── */
+    #process { border-top: 1px solid var(--rule); }
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin-top: 64px;
+      border: 1px solid var(--rule);
+    }
+    .step {
+      padding: 48px 36px;
+      border-right: 1px solid var(--rule);
+      position: relative;
+    }
+    .step:last-child { border-right: none; }
+    .step-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem;
+      font-weight: 300;
+      color: var(--stone);
+      line-height: 1;
+      margin-bottom: 24px;
+    }
+    .step h4 {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .step p { font-size: 0.83rem; color: var(--muted); line-height: 1.7; }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--stone);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+      border-top: 1px solid var(--rule);
+    }
+    .contact-form { display: flex; flex-direction: column; gap: 20px; }
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+    .form-group label {
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--rule);
+      padding: 10px 0;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.3s;
+      width: 100%;
+    }
+    .form-group select { cursor: pointer; }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus { border-color: var(--accent); }
+    .form-group textarea { resize: none; min-height: 100px; }
+    .submit-btn {
+      margin-top: 12px;
+      padding: 16px 44px;
+      background: var(--ink);
+      color: var(--ivory);
+      border: none;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      align-self: flex-start;
+      transition: background 0.3s;
+    }
+    .submit-btn:hover { background: var(--accent); }
+    .contact-info { padding-top: 16px; }
+    .contact-info h2 { margin-bottom: 20px; }
+    .contact-info p { color: var(--muted); font-size: 0.92rem; margin-bottom: 40px; }
+    .contact-detail {
+      display: flex; flex-direction: column; gap: 20px;
+    }
+    .detail-line {
+      display: flex; flex-direction: column; gap: 4px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .detail-line:last-child { border-bottom: none; }
+    .detail-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .detail-value {
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 32px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--rule);
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    footer p {
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 22px 28px; }
+      .nav-links { display: none; }
+      section { padding: 80px 28px; }
+      #hero { grid-template-columns: 1fr; }
+      .hero-left { padding: 120px 28px 60px; }
+      .hero-right { display: none; }
+      #about, #contact { grid-template-columns: 1fr; gap: 48px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: 1fr 1fr; }
+      .step { border-right: none; border-bottom: 1px solid var(--rule); }
+      footer { flex-direction: column; gap: 12px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">Novumbio</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow">Clinical Research Services</p>
+      <h1 class="hero-title">
+        Precision in<br />
+        every <em>phase</em><br />
+        of research.
+      </h1>
+      <p class="hero-sub">
+        Novumbio delivers specialist oversight across clinical procurement and investigator grants — enabling research organisations to focus on what matters most.
+      </p>
+      <div class="hero-cta">
+        <a href="#services" class="btn-primary">Our Services</a>
+        <a href="#contact" class="btn-ghost">Get in touch</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-panel"></div>
+      <div class="hero-stat-block">
+        <div class="hero-stat-num">100<span style="font-size:2.5rem">%</span></div>
+        <div class="hero-stat-label">Compliance-focused delivery</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-text reveal">
+      <p class="section-label">Who We Are</p>
+      <div class="section-rule"></div>
+      <h2>Experts in clinical research infrastructure.</h2>
+      <p>Novumbio partners with clinical research organisations, sponsors, and academic institutions to provide rigorous, reliable support across the full research lifecycle.</p>
+      <p>We bring specialist expertise to the operational complexities of clinical trials — from procurement strategy to grants governance — so teams can pursue better outcomes with confidence.</p>
+    </div>
+    <div class="about-values reveal">
+      <div class="value-item">
+        <div class="value-num">01</div>
+        <div class="value-title">Rigour</div>
+        <div class="value-desc">Every engagement is guided by meticulous attention to regulatory standards, timelines, and stakeholder accountability.</div>
+      </div>
+      <div class="value-item">
+        <div class="value-num">02</div>
+        <div class="value-title">Transparency</div>
+        <div class="value-desc">We work in close partnership with our clients — clear communication, no surprises, full visibility at every stage.</div>
+      </div>
+      <div class="value-item">
+        <div class="value-num">03</div>
+        <div class="value-title">Integrity</div>
+        <div class="value-desc">Our standards aren't a minimum. They're the foundation of every relationship we build and every process we manage.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="reveal">
+      <p class="section-label">What We Do</p>
+      <div class="section-rule"></div>
+      <h2>Specialist services, precisely delivered.</h2>
+    </div>
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+        </div>
+        <h3>Clinical Procurement</h3>
+        <p>Strategic sourcing, supplier qualification, and end-to-end procurement management for clinical trial materials, equipment, and services. We ensure compliance, cost-efficiency, and supply chain resilience throughout your trial.</p>
+        <span class="service-tag">Procurement · Supply Chain · Compliance</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V6m0 12v-2M3 12a9 9 0 1118 0 9 9 0 01-18 0z"/></svg>
+        </div>
+        <h3>Investigator Grants Oversight</h3>
+        <p>Comprehensive governance of investigator grant agreements, budget management, payment tracking, and audit-readiness. We protect sponsor and site relationships while maintaining full financial transparency.</p>
+        <span class="service-tag">Grants · Governance · Financial Oversight</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="reveal">
+      <p class="section-label">How We Work</p>
+      <div class="section-rule"></div>
+      <h2>A structured approach<br />built for complex environments.</h2>
+    </div>
+    <div class="process-steps reveal">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h4>Discovery</h4>
+        <p>We begin with a thorough review of your current processes, gaps, and objectives — building a clear picture before proposing any path forward.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h4>Strategy</h4>
+        <p>A tailored engagement plan is developed, aligned to your regulatory context, internal stakeholders, and programme timelines.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h4>Delivery</h4>
+        <p>We execute with precision — tracking progress against clear milestones, maintaining transparent reporting throughout.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h4>Review</h4>
+        <p>Every engagement closes with a structured review to capture learnings, confirm outcomes, and identify future opportunities.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-info reveal">
+      <p class="section-label">Get in Touch</p>
+      <div class="section-rule"></div>
+      <h2>Let's discuss your research needs.</h2>
+      <p>Whether you're planning a new trial or looking to strengthen existing processes, we'd welcome a conversation.</p>
+      <div class="contact-detail">
+        <div class="detail-line">
+          <span class="detail-label">Email</span>
+          <span class="detail-value">info@novumbio.com</span>
+        </div>
+        <div class="detail-line">
+          <span class="detail-label">Location</span>
+          <span class="detail-value">United Kingdom</span>
+        </div>
+        <div class="detail-line">
+          <span class="detail-label">Availability</span>
+          <span class="detail-value">Accepting new engagements</span>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" placeholder="Your name" />
+        </div>
+        <div class="form-group">
+          <label for="org">Organisation</label>
+          <input type="text" id="org" placeholder="Your organisation" />
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="your@email.com" />
+        </div>
+        <div class="form-group">
+          <label for="service">Service of Interest</label>
+          <select id="service">
+            <option value="" disabled selected>Select a service</option>
+            <option>Clinical Procurement</option>
+            <option>Investigator Grants Oversight</option>
+            <option>Both Services</option>
+            <option>General Enquiry</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" rows="4" placeholder="Tell us about your project…"></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Send Enquiry</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-logo">Novumbio</span>
+    <p>© 2026 Novumbio. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Form submit
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.submit-btn');
+      btn.textContent = 'Sent ✓';
+      btn.style.background = 'var(--accent)';
+      btn.disabled = true;
+    }
+  </script>
+</body>
+</html>
